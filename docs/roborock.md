@@ -56,6 +56,8 @@ import {
 const login = await RoborockLogin.start("me@example.com");
 await login.requestCode();
 const session = await login.loginWithCode(codeFromTheEmail);
+// Or, in another process (e.g. a UI server restarted while the user read the email):
+// RoborockLogin.resume(login.state).loginWithCode(codeFromTheEmail)
 await saveRoborockSession(session);
 
 const home = await new RoborockWebApi(session).getHomeData();

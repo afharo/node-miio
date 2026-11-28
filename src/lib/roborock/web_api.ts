@@ -193,6 +193,20 @@ function expectOk<T>(response: ApiResponse<T>, what: string): T {
 }
 
 /**
+ * A login waiting for its code: what `RoborockLogin.resume()` needs to finish it in another process
+ * (e.g. a settings UI whose server restarts while the user reads the email).
+ * Not a secret: it has no credentials.
+ */
+export interface RoborockLoginState {
+  email: string;
+  baseUrl: string;
+  country?: string;
+  countryCode?: string;
+  /** The code is bound to it: the login must use the one that requested the code */
+  clientId: string;
+}
+
+/**
  * Logs in to a Roborock account with a code sent by email (the Roborock app's default login).
  *
  * ```ts
@@ -248,6 +262,40 @@ export class RoborockLogin {
     throw new RoborockAuthError(
       "No Roborock account was found with this email on any region",
     );
+  }
+
+  /**
+   * Continues a login started elsewhere (see `state`), without requesting another code.
+   *
+   * @param state The `state` of the login that requested the code
+   * @param options The options
+   * @returns The login
+   */
+  static resume(
+    state: RoborockLoginState,
+    options: RoborockWebApiOptions = {},
+  ) {
+    return new RoborockLogin(
+      new Requester(options),
+      state.email,
+      state.baseUrl,
+      state.country,
+      state.countryCode,
+      state.clientId,
+    );
+  }
+
+  /** What `RoborockLogin.resume()` needs to finish this login */
+  get state(): RoborockLoginState {
+    return {
+      email: this.email,
+      baseUrl: this.baseUrl,
+      ...(this.country === undefined ? {} : { country: this.country }),
+      ...(this.countryCode === undefined
+        ? {}
+        : { countryCode: this.countryCode }),
+      clientId: this.clientId,
+    };
   }
 
   private headers(extra: Record<string, string> = {}) {

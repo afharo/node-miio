@@ -146,6 +146,51 @@ describe("RoborockLogin", () => {
     });
   });
 
+  test("resumes a login from its state, with the client ID that requested the code", async () => {
+    const { fetch, requests } = fakeFetch({
+      ...urlByEmail,
+      [`POST ${EU}/api/v4/email/code/send`]: () => ({ json: { code: 200 } }),
+      [`POST ${EU}/api/v3/key/sign`]: () => ({
+        json: { code: 200, data: { k: "signed-k" } },
+      }),
+      [`GET ${EU}/api/v3/app/agreement/latest`]: () => ({
+        json: { code: 200, data: { majorVersion: 15, minorVersion: 2 } },
+      }),
+      [`POST ${EU}/api/v4/auth/email/login/code`]: () => ({
+        json: { code: 200, data: userData },
+      }),
+    });
+    const first = await RoborockLogin.start("me@example.com", { fetch });
+    await first.requestCode();
+    // E.g. through JSON, in another process
+    const state = JSON.parse(JSON.stringify(first.state));
+    const before = requests.length;
+    expect(state).toStrictEqual({
+      email: "me@example.com",
+      baseUrl: `https://${EU}`,
+      country: "ES",
+      countryCode: "34",
+      clientId: expect.any(String),
+    });
+
+    const session = await RoborockLogin.resume(state, { fetch }).loginWithCode(
+      "123456",
+    );
+
+    expect(session.clientId).toBe(state.clientId);
+    const send = byPath(requests, "/api/v4/email/code/send");
+    const loginRequest = byPath(requests, "/api/v4/auth/email/login/code");
+    expect(loginRequest.headers.header_clientid).toBe(
+      send.headers.header_clientid,
+    );
+    // No second lookup of the region, nor another code
+    expect(requests.slice(before).map((r) => r.url.pathname)).toStrictEqual([
+      "/api/v3/key/sign",
+      "/api/v3/app/agreement/latest",
+      "/api/v4/auth/email/login/code",
+    ]);
+  });
+
   test("falls back to the v1 endpoints when the account has no country", async () => {
     const { fetch, requests } = fakeFetch({
       [`POST ${US}/api/v1/getUrlByEmail`]: () => ({
