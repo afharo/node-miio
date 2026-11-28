@@ -3,6 +3,7 @@ export {
   RoborockWebApi,
   ROBOROCK_BASE_URLS,
   toDevices,
+  type RoborockLoginState,
   type RoborockSession,
   type RoborockUserData,
   type RoborockHomeData,
