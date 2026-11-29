@@ -175,3 +175,15 @@ export async function roborockStatus(address: string) {
   await device.destroy();
   await mqtt.close();
 }
+
+// The setup UI tells users how well their model is supported
+export async function supportBadge(model: string): Promise<string> {
+  const { level }: miio.ModelSupport = await miio.modelSupport(model);
+  const labels: Record<miio.ModelSupportLevel, string> = {
+    known: "Supported",
+    miot: "Supported (MIoT spec)",
+    brand: "Likely works",
+    unsupported: "Not supported",
+  };
+  return labels[level];
+}

@@ -11,6 +11,10 @@ import {
   MiotVacuum,
 } from "./devices/vacuums/miot-vacuum.js";
 import { getMiotSpecClient } from "./miot/spec_client.js";
+import {
+  LEGACY_VACUUM_MODEL,
+  LEGACY_WHEN_PLACEHOLDER_SPEC,
+} from "./model_support.js";
 import { MiotSpecIndex } from "./miot/miot_spec.js";
 import { isMiioError, MiioError } from "./miio_error.js";
 import type { DeviceInfo } from "./device_info.js";
@@ -18,19 +22,6 @@ import type { DeviceInfo } from "./device_info.js";
 export interface ConnectToDeviceOptions extends FindDeviceViaAddressOptions {
   withPlaceholder?: boolean;
 }
-
-/**
- * Vacuum brands that always speak the legacy miIO protocol (their MIoT specs are stubs for the cloud/voice assistants).
- * Viomi is not listed: older models (v6/v7/v8/v10…) publish placeholder specs and fall back to `ViomiVacuum`, while
- * newer ones (v13, v18…) are real MIoT devices.
- */
-const LEGACY_VACUUM_MODEL = /^(roborock|rockrobo)\./;
-
-/**
- * Brands with both legacy miIO and MIoT models: placeholder specs mean "legacy miIO" for them.
- * (For other brands, a small spec may still be a genuine MIoT device, and there's no working legacy fallback.)
- */
-const LEGACY_WHEN_PLACEHOLDER_SPEC = /^viomi\./;
 
 type DeviceHandleForConnect = ConstructorParameters<typeof Device>[0];
 
