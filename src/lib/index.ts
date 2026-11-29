@@ -38,6 +38,11 @@ export { ViomiVacuum } from "./devices/vacuums/viomivacuum.js";
 export { DreameVacuum } from "./devices/vacuums/dreamevacuum.js";
 export { MiotVacuum, type MiotMode } from "./devices/vacuums/miot-vacuum.js";
 export {
+  modelSupport,
+  type ModelSupport,
+  type ModelSupportLevel,
+} from "./model_support.js";
+export {
   MiotSpecClient,
   configureMiotSpecs,
   type MiotSpecOptions,
