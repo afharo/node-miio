@@ -15,10 +15,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Node versions are tested on Linux; macOS (scarce runners) on a single version
+        # Node versions are tested on Linux; the other platforms on a single version
+        # (macOS runners are scarce, Windows is the slowest)
         node-version: [22.x, 24.x, 26.x]
         os: [ubuntu-latest]
         include:
+          - node-version: 26.x
+            os: windows-latest
           - node-version: 26.x
             os: macos-latest
 
