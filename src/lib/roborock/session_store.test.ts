@@ -31,7 +31,10 @@ describe("Roborock session store", () => {
       },
     };
     await saveRoborockSession(session, file);
-    expect((await fs.stat(file)).mode & 0o777).toBe(0o600);
+    // Windows doesn't support POSIX file modes
+    const mode =
+      process.platform === "win32" ? 0o600 : (await fs.stat(file)).mode & 0o777;
+    expect(mode).toBe(0o600);
     expect(await loadRoborockSession(file)).toStrictEqual(session);
     await deleteRoborockSession(file);
     expect(await loadRoborockSession(file)).toBeUndefined();
