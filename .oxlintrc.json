@@ -7,10 +7,6 @@
       "specifier": "eslint-plugin-n"
     },
     {
-      "name": "import-x-js",
-      "specifier": "eslint-plugin-import-x"
-    },
-    {
       "name": "jsdoc-js",
       "specifier": "eslint-plugin-jsdoc"
     }
@@ -176,12 +172,6 @@
     "typescript/prefer-namespace-keyword": "error",
     "typescript/triple-slash-reference": "error",
     "typescript/unified-signatures": "error",
-    "import-x-js/order": [
-      "warn",
-      {
-        "newlines-between": "always"
-      }
-    ],
     "jsdoc-js/check-alignment": "warn",
     "jsdoc-js/check-param-names": "warn",
     "jsdoc-js/check-types": "warn",

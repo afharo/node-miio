@@ -18,7 +18,7 @@ Guidance for AI coding agents (and humans) working on `node-miio`.
 
 ```sh
 npm ci
-npm run lint    # oxlint --deny-warnings + prettier --check: warnings fail CI too
+npm run lint    # oxlint --deny-warnings + oxfmt --check: warnings fail CI too
 npm test        # vitest (tests are NOT type-checked by vitest, `npm run build` is)
 npm run build   # tsc -> dist/ (JS + .d.ts)
 npm run test:types   # after build: type-checks test-types/consumer.ts against the published types, like a plugin
@@ -72,8 +72,8 @@ stable (and honouring `NO_COLOR` and non-TTY streams) since 22.13 and 23.5. Node
 ## Linting
 
 - oxlint (`.oxlintrc.json`) with native rules where they exist; the few rules oxlint lacks run through its JS plugins,
-  aliased because the native names are reserved: `n-js/*` (eslint-plugin-n), `jsdoc-js/*` (eslint-plugin-jsdoc),
-  `import-x-js/order`. Disable comments use those names (`// oxlint-disable-line n-js/no-process-exit`).
+  aliased because the native names are reserved: `n-js/*` (eslint-plugin-n), `jsdoc-js/*` (eslint-plugin-jsdoc).
+  Formatting and import order come from Oxfmt (`.oxfmtrc.json`, Prettier-compatible): `npm run format`. Disable comments use those names (`// oxlint-disable-line n-js/no-process-exit`).
   Don't add ESLint plugins that depend on `typescript-eslint`: its `typescript` peer range blocks TypeScript upgrades.
 - JSDoc is optional. When present, it must be correct (`check-param-names`, `require-param`, `check-tag-names`).
   Types come from TypeScript, so JSDoc types are not allowed (`jsdoc/no-types`).

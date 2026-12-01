@@ -22,8 +22,7 @@ renovate.json
 .oxlintrc.json
 tsconfig.json
 vitest.config.mts
-.prettierignore
-.prettierrc
+.oxfmtrc.json
 
 # CI configs
 .github/
