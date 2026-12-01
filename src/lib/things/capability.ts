@@ -17,7 +17,7 @@ import type { MiioThing } from "./thing.js";
  * - Two unrelated capabilities can't define the same member: `compose` throws.
  */
 export const Capability =
-  // eslint-disable-next-line @typescript-eslint/no-extraneous-class -- only the root of the capabilities' class chains
+  // oxlint-disable-next-line typescript/no-extraneous-class -- only the root of the capabilities' class chains
   class Capability {} as unknown as abstract new () => MiioThing;
 export type Capability = MiioThing;
 

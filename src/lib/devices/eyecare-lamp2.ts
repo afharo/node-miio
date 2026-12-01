@@ -164,7 +164,7 @@ export class EyecareLamp2 extends compose(
     }).then(() => null);
   }
 
-  /**
+  /*
    * Set the current eyeCare mode
    *
 	changeMode(mode) {

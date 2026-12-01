@@ -167,7 +167,7 @@ export class DeviceInfo {
       let str = data.toString("utf8");
 
       // Remove non-printable characters to help with invalid JSON from devices
-      // eslint-disable-next-line no-control-regex
+      // oxlint-disable-next-line no-control-regex
       str = str.replace(/[\x00-\x09\x0B-\x0C\x0E-\x1F\x7F-\x9F]/g, "");
 
       this.debug("<- Message: `" + str + "`");
