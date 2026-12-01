@@ -209,7 +209,7 @@ export class RoborockLocalConnection extends EventEmitter {
     this.pingTimer.unref?.();
   }
 
-  private onData(session: Session, chunk: Buffer) {
+  private onData(session: Session, chunk: Buffer | string) {
     for (const frame of session.reader.push(chunk)) {
       let message: RoborockMessage;
       try {
