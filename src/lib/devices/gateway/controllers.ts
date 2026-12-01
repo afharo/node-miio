@@ -1,5 +1,5 @@
-import { compose } from "../../things/compose.js";
 import { Actions } from "../../things/capabilities/actions.js";
+import { compose } from "../../things/compose.js";
 
 import {
   SubDevice,

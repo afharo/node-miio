@@ -1,10 +1,10 @@
-import EventEmitter from "node:events";
 import dgram from "node:dgram";
+import EventEmitter from "node:events";
 
-import { createDebug, type MiioLogger } from "./logger.js";
-import { Packet } from "./packet.js";
 import { DeviceInfo } from "./device_info.js";
+import { createDebug, type MiioLogger } from "./logger.js";
 import { isMiioError } from "./miio_error.js";
+import { Packet } from "./packet.js";
 
 const PORT = 54321;
 

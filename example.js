@@ -1,4 +1,4 @@
-/* eslint-disable */
+/* oxlint-disable */
 
 import * as miio from "./dist/lib/index.js";
 

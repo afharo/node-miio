@@ -1,6 +1,6 @@
+import type { ActionDefinition } from "../action_metadata.js";
 import { Capability } from "../capability.js";
 import { boolean } from "../values.js";
-import type { ActionDefinition } from "../action_metadata.js";
 
 /** Reports whether it's charging (`chargingChanged`, `chargingStarted`, `chargingStopped`) */
 export class ChargingState extends Capability {

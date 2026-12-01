@@ -1,8 +1,8 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
+import { connectToDevice } from "./connect_to_device.js";
 import { DeviceManagement, type DeviceHandle } from "./management.js";
 import { tokens } from "./tokens.js";
-import { connectToDevice } from "./connect_to_device.js";
 
 vi.mock("./connect_to_device.js", () => ({ connectToDevice: vi.fn() }));
 vi.mock("./tokens.js", () => ({ tokens: { update: vi.fn() } }));

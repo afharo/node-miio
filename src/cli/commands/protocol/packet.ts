@@ -1,7 +1,7 @@
 import type { CommandBuilder } from "yargs";
 
-import { log } from "../../log.js";
 import { Packet } from "../../../lib/packet.js";
+import { log } from "../../log.js";
 
 export const command = "packet <hexData>";
 export const description = "Decode a miIO UDP packet";

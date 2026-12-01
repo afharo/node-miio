@@ -3,19 +3,19 @@
  */
 import { AirMonitor } from "./devices/air-monitor.js";
 import { AirPurifier } from "./devices/air-purifier.js";
-import { GatewayBasic, GatewayWithLightAndSensor } from "./devices/gateway.js";
-import { Vacuum } from "./devices/vacuums/vacuum.js";
-import { MijiaVacuum } from "./devices/vacuums/mijiavacuum.js";
-import { ViomiVacuum } from "./devices/vacuums/viomivacuum.js";
-import { DreameVacuum } from "./devices/vacuums/dreamevacuum.js";
-import { PowerPlug } from "./devices/power-plug.js";
 import { PowerPlugChuangmiV1 } from "./devices/chuangmi.plug.v1.js";
-import { PowerStrip } from "./devices/power-strip.js";
+import { EyecareLamp2 } from "./devices/eyecare-lamp2.js";
+import { GatewayBasic, GatewayWithLightAndSensor } from "./devices/gateway.js";
 import { Humidifier } from "./devices/humidifier.js";
+import { PhilipsLightBulb } from "./devices/philips-light-bulb.js";
+import { PowerPlug } from "./devices/power-plug.js";
+import { PowerStrip } from "./devices/power-strip.js";
+import { DreameVacuum } from "./devices/vacuums/dreamevacuum.js";
+import { MijiaVacuum } from "./devices/vacuums/mijiavacuum.js";
+import { Vacuum } from "./devices/vacuums/vacuum.js";
+import { ViomiVacuum } from "./devices/vacuums/viomivacuum.js";
 import { YeelightColor } from "./devices/yeelight.color.js";
 import { YeelightMono } from "./devices/yeelight.mono.js";
-import { EyecareLamp2 } from "./devices/eyecare-lamp2.js";
-import { PhilipsLightBulb } from "./devices/philips-light-bulb.js";
 
 export const models = {
   "zhimi.airmonitor.v1": AirMonitor,

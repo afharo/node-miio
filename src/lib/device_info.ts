@@ -6,10 +6,10 @@ import {
   maskToken,
   type MiioLogger,
 } from "./logger.js";
-import { Packet } from "./packet.js";
-import { safeishJSON } from "./safeish_json.js";
 import { isMiioError, MiioError } from "./miio_error.js";
+import { Packet } from "./packet.js";
 import type { Protocol } from "./protocol.js";
+import { safeishJSON } from "./safeish_json.js";
 
 const ERRORS = {
   "-5001": (method, args, err) =>
@@ -167,7 +167,7 @@ export class DeviceInfo {
       let str = data.toString("utf8");
 
       // Remove non-printable characters to help with invalid JSON from devices
-      // eslint-disable-next-line no-control-regex
+      // oxlint-disable-next-line no-control-regex
       str = str.replace(/[\x00-\x09\x0B-\x0C\x0E-\x1F\x7F-\x9F]/g, "");
 
       this.debug("<- Message: `" + str + "`");

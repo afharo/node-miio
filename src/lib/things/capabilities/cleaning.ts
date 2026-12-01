@@ -1,5 +1,5 @@
-import { boolean, type CodeInput } from "../values.js";
 import type { ActionDefinition } from "../action_metadata.js";
+import { boolean, type CodeInput } from "../values.js";
 
 import { ErrorState } from "./error-state.js";
 

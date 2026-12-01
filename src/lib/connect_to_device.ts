@@ -1,23 +1,23 @@
-import { type FindDeviceViaAddressOptions, network } from "./network.js";
 import { Device, IDevice } from "./device.js";
-import { Placeholder } from "./placeholder.js";
-import { models } from "./models.js";
-import { Vacuum } from "./devices/vacuums/vacuum.js";
-import { ViomiVacuum } from "./devices/vacuums/viomivacuum.js";
+import type { DeviceInfo } from "./device_info.js";
 import { DreameVacuum } from "./devices/vacuums/dreamevacuum.js";
 import {
   isPlaceholderSpec,
   isSupportedMiotVacuum,
   MiotVacuum,
 } from "./devices/vacuums/miot-vacuum.js";
+import { Vacuum } from "./devices/vacuums/vacuum.js";
+import { ViomiVacuum } from "./devices/vacuums/viomivacuum.js";
+import { isMiioError, MiioError } from "./miio_error.js";
+import { MiotSpecIndex } from "./miot/miot_spec.js";
 import { getMiotSpecClient } from "./miot/spec_client.js";
 import {
   LEGACY_VACUUM_MODEL,
   LEGACY_WHEN_PLACEHOLDER_SPEC,
 } from "./model_support.js";
-import { MiotSpecIndex } from "./miot/miot_spec.js";
-import { isMiioError, MiioError } from "./miio_error.js";
-import type { DeviceInfo } from "./device_info.js";
+import { models } from "./models.js";
+import { type FindDeviceViaAddressOptions, network } from "./network.js";
+import { Placeholder } from "./placeholder.js";
 
 export interface ConnectToDeviceOptions extends FindDeviceViaAddressOptions {
   withPlaceholder?: boolean;

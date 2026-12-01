@@ -81,8 +81,8 @@ vi.mock("./packet.js", () => ({
   },
 }));
 
-import { network } from "./network.js";
 import { MiioError } from "./miio_error.js";
+import { network } from "./network.js";
 
 /**
  * @param address The address of a device the network created

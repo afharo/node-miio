@@ -1,3 +1,4 @@
+import type { ActionDefinition } from "../action_metadata.js";
 import { Capability } from "../capability.js";
 import {
   boolean,
@@ -13,7 +14,6 @@ import {
   voltage,
   type Quantity,
 } from "../values.js";
-import type { ActionDefinition } from "../action_metadata.js";
 
 /** The state key of each sensor capability */
 const SENSOR_KEYS: Record<string, string> = {

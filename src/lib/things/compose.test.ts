@@ -155,7 +155,7 @@ describe("compose", () => {
   });
 
   test("only capabilities can be composed", () => {
-    // eslint-disable-next-line @typescript-eslint/no-extraneous-class -- it only has to be a class
+    // oxlint-disable-next-line typescript/no-extraneous-class -- it only has to be a class
     class NotACapability {}
     expect(() =>
       compose(Base, NotACapability as unknown as typeof Counter),

@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, afterEach, vi } from "vitest";
 
-import type { MiioThing } from "../../things/thing.js";
 import { createFakeHandle } from "../../test_utils.test.mock.js";
+import type { MiioThing } from "../../things/thing.js";
 
 import { Vacuum } from "./vacuum.js";
 import { clearErrorOnRecovery } from "./vacuum_errors.js";

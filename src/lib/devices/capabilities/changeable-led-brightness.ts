@@ -1,6 +1,6 @@
+import type { ActionDefinition } from "../../things/action_metadata.js";
 import { Capability } from "../../things/capability.js";
 import { string } from "../../things/values.js";
-import type { ActionDefinition } from "../../things/action_metadata.js";
 
 /** The brightness of the LED of the device can be changed. Implement `changeLEDBrightness(brightness)`. */
 export class LEDBrightness extends Capability {

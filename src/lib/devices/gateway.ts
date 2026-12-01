@@ -1,8 +1,8 @@
 import { MiioApi } from "../device.js";
-import { compose } from "../things/compose.js";
-import { Children, ChildSyncer } from "../things/capabilities/children.js";
-import type { MiioThing } from "../things/thing.js";
 import type { ActionDefinition } from "../things/action_metadata.js";
+import { Children, ChildSyncer } from "../things/capabilities/children.js";
+import { compose } from "../things/compose.js";
+import type { MiioThing } from "../things/thing.js";
 
 import { Illuminance } from "./capabilities/sensor.js";
 import DeveloperApi from "./gateway/developer-api.js";

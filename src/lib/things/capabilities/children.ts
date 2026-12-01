@@ -1,6 +1,6 @@
+import type { ActionDefinition } from "../action_metadata.js";
 import { Capability } from "../capability.js";
 import type { MiioThing } from "../thing.js";
-import type { ActionDefinition } from "../action_metadata.js";
 
 const CHILDREN = Symbol("children");
 

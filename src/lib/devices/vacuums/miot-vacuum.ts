@@ -20,11 +20,11 @@ import {
 } from "../../miot/miot_spec.js";
 import type { ActionDefinition } from "../../things/action_metadata.js";
 
-import { VacuumThing } from "./vacuum_thing.js";
-import { isCleaningState, type VacuumState } from "./vacuum_states.js";
-import type { VacuumMode } from "./vacuum_modes.js";
-import { clearErrorOnRecovery } from "./vacuum_errors.js";
 import { vacuumActions } from "./vacuum_actions.js";
+import { clearErrorOnRecovery } from "./vacuum_errors.js";
+import type { VacuumMode } from "./vacuum_modes.js";
+import { isCleaningState, type VacuumState } from "./vacuum_states.js";
+import { VacuumThing } from "./vacuum_thing.js";
 
 /** A selectable mode (fan speed or water level), as described by the spec */
 export type MiotMode = VacuumMode;

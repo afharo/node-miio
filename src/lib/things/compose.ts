@@ -7,7 +7,7 @@ import {
 } from "./registry.js";
 import type { MiioThing } from "./thing.js";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 type AnyConstructor<T = object> = abstract new (...args: any[]) => T;
 
 type UnionToIntersection<U> = (

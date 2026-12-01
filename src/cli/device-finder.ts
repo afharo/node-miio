@@ -1,11 +1,11 @@
 import { EventEmitter } from "node:events";
 
-import { Devices } from "../lib/discovery.js";
 import { connectToDevice } from "../lib/connect_to_device.js";
-import { Placeholder } from "../lib/placeholder.js";
-import { tokens } from "../lib/tokens.js";
 import type { Device } from "../lib/device.js";
 import type { SubDevice } from "../lib/devices/gateway/subdevice.js";
+import { Devices } from "../lib/discovery.js";
+import { Placeholder } from "../lib/placeholder.js";
+import { tokens } from "../lib/tokens.js";
 
 const IP =
   /^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
@@ -34,12 +34,11 @@ export interface DeviceFinderOptions {
 }
 
 /** Emits `available` and `unavailable` (with the device), and `done` when the device given by IP can't be reached */
-export interface DeviceFinder
-  extends EventEmitter<{
-    available: [device: FoundDevice];
-    unavailable: [device: FoundDevice];
-    done: [];
-  }> {
+export interface DeviceFinder extends EventEmitter<{
+  available: [device: FoundDevice];
+  unavailable: [device: FoundDevice];
+  done: [];
+}> {
   /** Stops the discovery and closes the network socket */
   destroy(): Promise<void>;
 }

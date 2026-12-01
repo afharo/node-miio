@@ -1,16 +1,16 @@
 import { MiioApi } from "../device.js";
-import { compose } from "../things/compose.js";
-import { Nameable } from "../things/capabilities/nameable.js";
+import type { ActionDefinition } from "../things/action_metadata.js";
+import { Fading } from "../things/capabilities/lights/fading.js";
 import {
   Light,
   type BrightnessChangeOptions,
 } from "../things/capabilities/lights/light.js";
-import { Fading } from "../things/capabilities/lights/fading.js";
+import { Nameable } from "../things/capabilities/nameable.js";
+import { compose } from "../things/compose.js";
 import type { Duration } from "../things/values.js";
-import type { ActionDefinition } from "../things/action_metadata.js";
 
-import { Power } from "./capabilities/power.js";
 import { Dimmable } from "./capabilities/dimmable.js";
+import { Power } from "./capabilities/power.js";
 
 const DEFAULT_EFFECT = "smooth";
 const DEFAULT_DURATION = 500;

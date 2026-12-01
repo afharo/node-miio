@@ -1,8 +1,8 @@
 import { MiioApi } from "../device.js";
 import { compose } from "../things/compose.js";
 
-import { Power } from "./capabilities/power.js";
 import { Mode } from "./capabilities/mode.js";
+import { Power } from "./capabilities/power.js";
 
 /** Mi Smart Power Strips */
 export class PowerStrip extends compose(MiioApi, Power, Mode) {

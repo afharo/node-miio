@@ -1,9 +1,8 @@
 import { describe, test, expect, vi } from "vitest";
 
+import { Color } from "../../color.js";
 import { compose } from "../../compose.js";
 import { Duration } from "../../values.js";
-import { Color } from "../../color.js";
-import { Base, flush, record } from "../test_utils.test.mock.js";
 import {
   Colorable,
   ColorTemperature,
@@ -13,6 +12,7 @@ import {
   SwitchablePower,
   type BrightnessChangeOptions,
 } from "../index.js";
+import { Base, flush, record } from "../test_utils.test.mock.js";
 
 describe("lights", () => {
   class Thing extends compose(

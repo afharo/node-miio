@@ -1,12 +1,12 @@
-import { compose } from "../things/compose.js";
-import { Colorable } from "../things/capabilities/lights/colorable.js";
+import { MiioApi } from "../device.js";
 import {
   ColorTemperature,
   ColorFull,
 } from "../things/capabilities/lights/color-temperature.js";
+import { Colorable } from "../things/capabilities/lights/colorable.js";
 import { type LightChangeOptions } from "../things/capabilities/lights/light.js";
 import { color, type Color } from "../things/color.js";
-import { MiioApi } from "../device.js";
+import { compose } from "../things/compose.js";
 
 import { Yeelight, TEMPERATURE_RANGE, clampTemperature } from "./yeelight.js";
 

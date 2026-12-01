@@ -1,6 +1,6 @@
+import type { ActionDefinition } from "../../action_metadata.js";
 import { Capability } from "../../capability.js";
 import { duration, type Duration } from "../../values.js";
-import type { ActionDefinition } from "../../action_metadata.js";
 
 const MAX_CHANGE_TIME = Symbol("maxChangeTime");
 

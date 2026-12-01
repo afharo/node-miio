@@ -4,8 +4,8 @@
 // Usage: node scripts/update-spec-snapshot.mjs [--out snapshots/vacuum-specs.json.gz] [--concurrency 4]
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { gzipSync } from "node:zlib";
 import { parseArgs } from "node:util";
+import { gzipSync } from "node:zlib";
 
 const BASE_URL = "https://miot-spec.org/miot-spec-v2";
 const DEVICE_TYPES = [":device:vacuum:", ":device:robot-cleaner:"];

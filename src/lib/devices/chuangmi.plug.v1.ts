@@ -1,8 +1,8 @@
 import { MiioApi } from "../device.js";
+import { Children } from "../things/capabilities/children.js";
+import { SwitchablePower } from "../things/capabilities/power.js";
 import { compose } from "../things/compose.js";
 import { MiioThing } from "../things/thing.js";
-import { SwitchablePower } from "../things/capabilities/power.js";
-import { Children } from "../things/capabilities/children.js";
 
 import { Power as MiioPower } from "./capabilities/power.js";
 

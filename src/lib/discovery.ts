@@ -1,17 +1,17 @@
-import util from "node:util";
 import dns from "node:dns";
 import EventEmitter from "node:events";
+import util from "node:util";
 
-import { network } from "./network.js";
-import { infoFromHostname } from "./info_from_hostname.js";
 import {
   connectToDevice,
   type ConnectToDeviceOptions,
 } from "./connect_to_device.js";
+import type { IDevice } from "./device.js";
+import type { DeviceInfo } from "./device_info.js";
+import { infoFromHostname } from "./info_from_hostname.js";
 import { createDebug, type DebugFn } from "./logger.js";
 import type { DeviceHandle } from "./management.js";
-import type { DeviceInfo } from "./device_info.js";
-import type { IDevice } from "./device.js";
+import { network } from "./network.js";
 
 /** Something a discovery finds: it only needs an id */
 export interface Service {

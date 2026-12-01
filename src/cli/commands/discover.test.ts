@@ -2,10 +2,10 @@ import { EventEmitter } from "node:events";
 
 import { describe, test, expect, beforeEach, vi, type Mock } from "vitest";
 
-import { log } from "../log.js";
-import { stopGracefully } from "../stop.js";
 import { tokens } from "../../lib/tokens.js";
 import { deviceFinder } from "../device-finder.js";
+import { log } from "../log.js";
+import { stopGracefully } from "../stop.js";
 
 import * as discover from "./discover.js";
 

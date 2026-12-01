@@ -2,12 +2,12 @@ import util from "node:util";
 
 import { describe, test, expect, beforeEach, afterEach, vi } from "vitest";
 
-import { createFakeHandle } from "../../test_utils.test.mock.js";
 import { Device } from "../../device.js";
 import { DeviceInfo } from "../../device_info.js";
+import { createFakeHandle } from "../../test_utils.test.mock.js";
 
-import { isVacuum } from "./vacuum_device.js";
 import { Vacuum } from "./vacuum.js";
+import { isVacuum } from "./vacuum_device.js";
 import { ViomiVacuum } from "./viomivacuum.js";
 
 vi.mock("debug", () => ({ default: vi.fn(() => vi.fn()) }));

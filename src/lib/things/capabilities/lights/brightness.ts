@@ -1,3 +1,4 @@
+import type { ActionDefinition } from "../../action_metadata.js";
 import { Capability } from "../../capability.js";
 import {
   boolean,
@@ -6,7 +7,6 @@ import {
   percentageChange,
   type Duration,
 } from "../../values.js";
-import type { ActionDefinition } from "../../action_metadata.js";
 
 import {
   DEFAULT_LIGHT_DURATION,

@@ -1,6 +1,6 @@
-import { tokens } from "./tokens.js";
 import type { DeviceApi } from "./device_info.js";
 import type { Protocol } from "./protocol.js";
+import { tokens } from "./tokens.js";
 
 export interface DeviceHandle {
   ref: { release: () => void };

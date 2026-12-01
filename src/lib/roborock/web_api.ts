@@ -9,8 +9,8 @@
  */
 import crypto from "node:crypto";
 
-import { createDebug } from "../logger.js";
 import type { FetchLike } from "../cloud/http.js";
+import { createDebug } from "../logger.js";
 
 import {
   RoborockApiError,

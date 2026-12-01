@@ -3,8 +3,8 @@ import { fileURLToPath } from "node:url";
 
 import { beforeAll, describe, expect, test, vi } from "vitest";
 
-import { modelSupport } from "./model_support.js";
 import { configureMiotSpecs } from "./miot/spec_client.js";
+import { modelSupport } from "./model_support.js";
 
 const moduleDir = path.dirname(fileURLToPath(import.meta.url));
 

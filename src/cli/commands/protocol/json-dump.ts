@@ -3,8 +3,8 @@ import { styleText } from "node:util";
 
 import type { CommandBuilder } from "yargs";
 
-import { log } from "../../log.js";
 import { Packet } from "../../../lib/packet.js";
+import { log } from "../../log.js";
 
 export const command = "json-dump <file>";
 export const description = "Extract packets from a Wireshark JSON dump";

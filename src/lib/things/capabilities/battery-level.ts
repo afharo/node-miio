@@ -1,6 +1,6 @@
+import type { ActionDefinition } from "../action_metadata.js";
 import { Capability } from "../capability.js";
 import { percentage } from "../values.js";
-import type { ActionDefinition } from "../action_metadata.js";
 
 /** Reports its battery level (`batteryLevelChanged`), `-1` until known */
 export class BatteryLevel extends Capability {

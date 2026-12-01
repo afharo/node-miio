@@ -1,8 +1,8 @@
 import { EventEmitter } from "node:events";
 
-import { createDebug } from "../logger.js";
 import type { CloudServer, XiaomiCloud } from "../cloud/client.js";
 import { CloudSessionExpiredError } from "../cloud/errors.js";
+import { createDebug } from "../logger.js";
 
 import type { MapPoint, RoborockMap } from "./roborock_map.js";
 

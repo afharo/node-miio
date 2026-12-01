@@ -1,9 +1,9 @@
 import { MiioApi } from "../device.js";
-import { compose } from "../things/compose.js";
 import { ChargingState } from "../things/capabilities/charging.js";
+import { compose } from "../things/compose.js";
 
-import { Power } from "./capabilities/power.js";
 import { BatteryLevel } from "./capabilities/battery-level.js";
+import { Power } from "./capabilities/power.js";
 import { AQI } from "./capabilities/sensor.js";
 
 export class AirMonitor extends compose(

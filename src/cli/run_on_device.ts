@@ -1,5 +1,5 @@
-import { log } from "./log.js";
 import { deviceFinder, type FoundDevice } from "./device-finder.js";
+import { log } from "./log.js";
 
 /** How long to wait for the device, when it's searched on the network */
 const SEARCH_TIMEOUT_MS = 5000;
@@ -45,7 +45,7 @@ export function runOnDevice(
       );
     } finally {
       pending--;
-      process.exit(); // eslint-disable-line n/no-process-exit
+      process.exit(); // oxlint-disable-line unicorn/no-process-exit
     }
   });
 
@@ -55,7 +55,7 @@ export function runOnDevice(
         log.warn("Could not find device");
         process.exitCode = 1;
       }
-      process.exit(); // eslint-disable-line n/no-process-exit
+      process.exit(); // oxlint-disable-line unicorn/no-process-exit
     }
   };
   setTimeout(doneHandler, SEARCH_TIMEOUT_MS);

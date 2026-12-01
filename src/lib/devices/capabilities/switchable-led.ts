@@ -1,5 +1,5 @@
-import { boolean } from "../../things/values.js";
 import type { ActionDefinition } from "../../things/action_metadata.js";
+import { boolean } from "../../things/values.js";
 
 import { DeviceCapability } from "./device_capability.js";
 
