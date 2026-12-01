@@ -3,10 +3,6 @@
   "plugins": ["typescript", "import", "node", "promise", "jsdoc", "unicorn"],
   "jsPlugins": [
     {
-      "name": "n-js",
-      "specifier": "eslint-plugin-n"
-    },
-    {
       "name": "jsdoc-js",
       "specifier": "eslint-plugin-jsdoc"
     }
@@ -195,27 +191,8 @@
         "endLines": 0
       }
     ],
-    "n-js/hashbang": "error",
-    "n-js/no-deprecated-api": "error",
-    "n-js/no-extraneous-require": "error",
-    "n-js/no-missing-import": [
-      "error",
-      {
-        "tryExtensions": [".js", ".ts", ".json", ".node"]
-      }
-    ],
-    "n-js/no-missing-require": "error",
-    "n-js/no-process-exit": "error",
-    "n-js/no-unsupported-features/es-builtins": "error",
-    "n-js/no-unsupported-features/es-syntax": "error",
-    "n-js/no-unsupported-features/node-builtins": [
-      "error",
-      {
-        "ignores": ["fetch", "Response"]
-      }
-    ],
-    "n-js/prefer-node-protocol": "error",
-    "n-js/process-exit-as-throw": "error"
+    "unicorn/no-process-exit": "error",
+    "unicorn/prefer-node-protocol": "error"
   },
   "overrides": [
     {
@@ -248,13 +225,7 @@
       "files": ["**/*.js", "**/*.cjs"],
       "rules": {
         "typescript/no-require-imports": "off",
-        "typescript/no-this-alias": "off",
-        "n-js/no-missing-require": [
-          "error",
-          {
-            "tryExtensions": [".js", ".ts", ".json", ".node"]
-          }
-        ]
+        "typescript/no-this-alias": "off"
       }
     },
     {
@@ -336,15 +307,5 @@
         "no-console": "off"
       }
     }
-  ],
-  "settings": {
-    "n": {
-      "convertPath": [
-        {
-          "include": ["src/**/*.ts"],
-          "replace": ["^src/(.+)\\.ts$", "dist/$1.js"]
-        }
-      ]
-    }
-  }
+  ]
 }

@@ -71,10 +71,13 @@ stable (and honouring `NO_COLOR` and non-TTY streams) since 22.13 and 23.5. Node
 
 ## Linting
 
-- oxlint (`.oxlintrc.json`) with native rules where they exist; the few rules oxlint lacks run through its JS plugins,
-  aliased because the native names are reserved: `n-js/*` (eslint-plugin-n), `jsdoc-js/*` (eslint-plugin-jsdoc).
-  Formatting and import order come from Oxfmt (`.oxfmtrc.json`, Prettier-compatible): `npm run format`. Disable comments use those names (`// oxlint-disable-line n-js/no-process-exit`).
-  Don't add ESLint plugins that depend on `typescript-eslint`: its `typescript` peer range blocks TypeScript upgrades.
+- oxlint (`.oxlintrc.json`) with native rules; the JSDoc rules oxlint lacks (`check-param-names`, `no-types`,
+  `tag-lines`…) run through eslint-plugin-jsdoc as a JS plugin, aliased `jsdoc-js/*` because `jsdoc` is reserved.
+  Disable comments use oxlint names (`// oxlint-disable-line unicorn/no-process-exit`). Formatting and import order
+  come from Oxfmt (`.oxfmtrc.json`, Prettier-compatible): `npm run format`. Don't add ESLint plugins that depend on
+  `typescript-eslint`: its `typescript` peer range blocks TypeScript upgrades.
+- `lib` is ES2024 (what Node 22 supports): newer built-ins (`RegExp.escape`, `Error.isError`…) don't type-check.
+  Node API compatibility is covered by the Node 22 CI job.
 - JSDoc is optional. When present, it must be correct (`check-param-names`, `require-param`, `check-tag-names`).
   Types come from TypeScript, so JSDoc types are not allowed (`jsdoc/no-types`).
 - `src/` is all TypeScript: don't add `.js` files. Relative imports end in `.js` (`"type": "module"` + NodeNext), JSON

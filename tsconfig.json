@@ -3,7 +3,7 @@
     "target": "ESNext",
     "module": "NodeNext",
     "moduleResolution": "nodenext",
-    "lib": ["ESNext"],
+    "lib": ["ES2024"],
     "sourceMap": true,
     "declaration": true,
     "stripInternal": true,
