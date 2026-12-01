@@ -299,11 +299,13 @@ export class LengthPrefixedReader {
   private buffer = Buffer.alloc(0);
 
   /**
-   * @param chunk The data received
+   * @param chunk The data received (a string only if the socket has an encoding set)
    * @returns The complete messages received so far (without their prefix)
    */
-  push(chunk: Buffer): Buffer[] {
-    this.buffer = Buffer.concat([this.buffer, chunk]);
+  push(chunk: Buffer | string): Buffer[] {
+    const data =
+      typeof chunk === "string" ? Buffer.from(chunk, "binary") : chunk;
+    this.buffer = Buffer.concat([this.buffer, data]);
     const messages: Buffer[] = [];
     while (this.buffer.length >= 4) {
       const length = this.buffer.readUInt32BE(0);
