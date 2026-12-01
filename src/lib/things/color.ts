@@ -225,7 +225,11 @@ export class Color {
 
   /** The colour as `#rrggbb` */
   get hex() {
-    return colorString.to.hex(this.rgb.values).toLowerCase();
+    const [r, g, b] = this.rgb.values;
+    const hex = colorString.to.hex(r, g, b);
+    if (!hex)
+      throw new Error(`Unable to convert to hex: ${this.rgb.values.join(",")}`);
+    return hex.toLowerCase();
   }
 
   get red() {
