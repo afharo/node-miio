@@ -22,7 +22,7 @@ const { values: args } = parseArgs({
  *
  * @param {string} url The URL to fetch
  * @param {number} attempt The current attempt (starts at 1)
- * @returns {Promise<any>} The parsed JSON
+ * @returns {Promise<unknown>} The parsed JSON
  */
 async function fetchJson(url, attempt = 1) {
   try {
