@@ -1,5 +1,5 @@
-import { compose } from "../../things/compose.js";
 import { Contact, Motion } from "../../things/capabilities/sensors.js";
+import { compose } from "../../things/compose.js";
 import {
   AtmosphericPressure,
   Humidity,

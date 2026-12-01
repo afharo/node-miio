@@ -6,10 +6,10 @@ import {
   maskToken,
   type MiioLogger,
 } from "./logger.js";
-import { Packet } from "./packet.js";
-import { safeishJSON } from "./safeish_json.js";
 import { isMiioError, MiioError } from "./miio_error.js";
+import { Packet } from "./packet.js";
 import type { Protocol } from "./protocol.js";
+import { safeishJSON } from "./safeish_json.js";
 
 const ERRORS = {
   "-5001": (method, args, err) =>

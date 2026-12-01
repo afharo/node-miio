@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, afterEach, vi } from "vitest";
 
-import { createFakeHandle, sentCalls } from "../test_utils.test.mock.js";
 import { Device } from "../device.js";
+import { createFakeHandle, sentCalls } from "../test_utils.test.mock.js";
 import { Color } from "../things/color.js";
 
 import { AirMonitor } from "./air-monitor.js";

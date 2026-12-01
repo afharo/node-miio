@@ -1,11 +1,11 @@
-import util from "node:util";
 import type { EventEmitter } from "node:events";
+import util from "node:util";
 
-import { isSameValue } from "../../same_value.js";
-import { MiioThing } from "../../things/thing.js";
 import type { CallOptions, Device } from "../../device.js";
 import type { Protocol } from "../../protocol.js";
+import { isSameValue } from "../../same_value.js";
 import type { ActionDefinition } from "../../things/action_metadata.js";
+import { MiioThing } from "../../things/thing.js";
 
 const IDENTITY_MAPPER = <T>(v: T) => v;
 

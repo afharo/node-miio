@@ -3,9 +3,9 @@ import { EventEmitter } from "node:events";
 import { describe, test, expect, vi, beforeEach, afterEach } from "vitest";
 
 import { createFakeHandle, sentCalls } from "../../test_utils.test.mock.js";
-import { GatewayBasic, GatewayWithLightAndSensor } from "../gateway.js";
 import { color } from "../../things/color.js";
 import { MiioThing } from "../../things/thing.js";
+import { GatewayBasic, GatewayWithLightAndSensor } from "../gateway.js";
 
 import { GatewayLight } from "./gateway-light.js";
 import { SubDevice } from "./subdevice.js";

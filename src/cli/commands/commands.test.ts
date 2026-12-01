@@ -10,15 +10,15 @@ import {
   type Mock,
 } from "vitest";
 
-import { log } from "../log.js";
-import { createFakeHandle } from "../../lib/test_utils.test.mock.js";
 import { Vacuum } from "../../lib/devices/vacuums/vacuum.js";
+import { createFakeHandle } from "../../lib/test_utils.test.mock.js";
 import { deviceFinder } from "../device-finder.js";
+import { log } from "../log.js";
 
+import * as configureCommand from "./configure.js";
+import * as controlCommand from "./control.js";
 import * as inspectCommand from "./inspect.js";
 import * as callCommand from "./protocol/call.js";
-import * as controlCommand from "./control.js";
-import * as configureCommand from "./configure.js";
 import * as tokensUpdateCommand from "./tokens/update.js";
 
 vi.mock("../device-finder.js", () => ({ deviceFinder: vi.fn() }));

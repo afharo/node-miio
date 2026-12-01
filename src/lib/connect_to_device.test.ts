@@ -4,16 +4,16 @@ import { fileURLToPath } from "node:url";
 import { describe, test, expect, afterEach, beforeAll, vi } from "vitest";
 
 import { connectToDevice } from "./connect_to_device.js";
-import { network } from "./network.js";
-import { configureMiotSpecs } from "./miot/spec_client.js";
+import { Device } from "./device.js";
 import { DreameVacuum } from "./devices/vacuums/dreamevacuum.js";
+import { MijiaVacuum } from "./devices/vacuums/mijiavacuum.js";
 import { MiotVacuum } from "./devices/vacuums/miot-vacuum.js";
 import { Vacuum } from "./devices/vacuums/vacuum.js";
 import { ViomiVacuum } from "./devices/vacuums/viomivacuum.js";
 import { MiioError } from "./miio_error.js";
-import { Device } from "./device.js";
+import { configureMiotSpecs } from "./miot/spec_client.js";
+import { network } from "./network.js";
 import { Placeholder } from "./placeholder.js";
-import { MijiaVacuum } from "./devices/vacuums/mijiavacuum.js";
 
 const moduleDir = path.dirname(fileURLToPath(import.meta.url));
 

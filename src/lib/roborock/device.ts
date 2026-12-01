@@ -1,12 +1,12 @@
 import { EventEmitter } from "node:events";
 
-import type { DeviceApi } from "../device_info.js";
 import type { IDevice } from "../device.js";
+import type { DeviceApi } from "../device_info.js";
 import { Vacuum } from "../devices/vacuums/vacuum.js";
 import { createDebug, type MiioLogger } from "../logger.js";
+import { parseRoborockMap, type RoborockMap } from "../maps/roborock_map.js";
 import { MiioError } from "../miio_error.js";
 import { models } from "../models.js";
-import { parseRoborockMap, type RoborockMap } from "../maps/roborock_map.js";
 
 import { RoborockApiError, RoborockError } from "./errors.js";
 import { RoborockLocalConnection } from "./local_connection.js";

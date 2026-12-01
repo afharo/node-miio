@@ -1,12 +1,12 @@
 import { MiioApi } from "../device.js";
+import type { ActionDefinition } from "../things/action_metadata.js";
+import { Children } from "../things/capabilities/children.js";
+import { Dimmable } from "../things/capabilities/lights/brightness.js";
+import { Light } from "../things/capabilities/lights/light.js";
+import { SwitchablePower } from "../things/capabilities/power.js";
 import { compose } from "../things/compose.js";
 import { MiioThing } from "../things/thing.js";
-import { Children } from "../things/capabilities/children.js";
-import { SwitchablePower } from "../things/capabilities/power.js";
-import { Light } from "../things/capabilities/lights/light.js";
-import { Dimmable } from "../things/capabilities/lights/brightness.js";
 import { percentage } from "../things/values.js";
-import type { ActionDefinition } from "../things/action_metadata.js";
 
 import { Dimmable as MiioDimmable } from "./capabilities/dimmable.js";
 import { Power as MiioPower } from "./capabilities/power.js";

@@ -1,7 +1,7 @@
 import { describe, test, expect, vi } from "vitest";
 
-import { encryptedApi, fakeFetch, type Handler } from "./cloud.test.mock.js";
 import { XiaomiCloud } from "./client.js";
+import { encryptedApi, fakeFetch, type Handler } from "./cloud.test.mock.js";
 import { CloudApiError, CloudSessionExpiredError } from "./errors.js";
 
 vi.mock("debug", () => ({ default: vi.fn(() => vi.fn()) }));

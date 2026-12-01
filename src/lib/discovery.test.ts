@@ -1,5 +1,5 @@
-import { EventEmitter } from "node:events";
 import dns from "node:dns";
+import { EventEmitter } from "node:events";
 
 import {
   describe,
@@ -12,9 +12,9 @@ import {
   type MockInstance,
 } from "vitest";
 
+import { connectToDevice } from "./connect_to_device.js";
 import { Browser, Devices } from "./discovery.js";
 import { network } from "./network.js";
-import { connectToDevice } from "./connect_to_device.js";
 
 vi.mock("./network.js", async () => {
   const { EventEmitter: Emitter } = await import("node:events");

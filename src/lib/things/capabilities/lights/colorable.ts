@@ -1,7 +1,7 @@
-import { Capability } from "../../capability.js";
-import { duration, type Duration } from "../../values.js";
-import { color, type Color, type ColorInput } from "../../color.js";
 import type { ActionDefinition } from "../../action_metadata.js";
+import { Capability } from "../../capability.js";
+import { color, type Color, type ColorInput } from "../../color.js";
+import { duration, type Duration } from "../../values.js";
 
 import { DEFAULT_LIGHT_DURATION, type LightChangeOptions } from "./light.js";
 

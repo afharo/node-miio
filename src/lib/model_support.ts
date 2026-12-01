@@ -1,15 +1,15 @@
+import {
+  isPlaceholderSpec,
+  isSupportedMiotVacuum,
+} from "./devices/vacuums/miot-vacuum.js";
+import { vacuumModels } from "./devices/vacuums/vacuum_modes.js";
+import { VacuumThing } from "./devices/vacuums/vacuum_thing.js";
+import { getMiotSpecClient } from "./miot/spec_client.js";
 /**
  * How well a vacuum model is supported, from its model ID alone (without connecting to it).
  * It follows the routing of `connectToDevice`, so a setup UI can tell users what to expect before they configure it.
  */
 import { models } from "./models.js";
-import { vacuumModels } from "./devices/vacuums/vacuum_modes.js";
-import {
-  isPlaceholderSpec,
-  isSupportedMiotVacuum,
-} from "./devices/vacuums/miot-vacuum.js";
-import { getMiotSpecClient } from "./miot/spec_client.js";
-import { VacuumThing } from "./devices/vacuums/vacuum_thing.js";
 
 /**
  * Vacuum brands that always speak the legacy miIO protocol (their MIoT specs are stubs for the cloud/voice assistants).

@@ -1,5 +1,5 @@
-import EventEmitter from "node:events";
 import dgram from "node:dgram";
+import EventEmitter from "node:events";
 import os from "node:os";
 
 const MULTICAST_ADDRESS = "224.0.0.50";

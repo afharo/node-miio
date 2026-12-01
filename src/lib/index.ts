@@ -1,8 +1,8 @@
-import * as discovery from "./discovery.js";
-import { models } from "./models.js";
 import { connectToDevice } from "./connect_to_device.js";
-import { infoFromHostname } from "./info_from_hostname.js";
+import * as discovery from "./discovery.js";
 import type { BrowserOptions, DevicesOptions } from "./discovery.js";
+import { infoFromHostname } from "./info_from_hostname.js";
+import { models } from "./models.js";
 
 export { Device as MiioDevice } from "./device.js";
 export { MiioError } from "./miio_error.js";

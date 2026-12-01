@@ -7,9 +7,9 @@ vi.mock("../lib/tokens.js", () => ({ tokens: { get: vi.fn() } }));
 vi.mock("../lib/discovery.js", () => ({ Devices: vi.fn() }));
 
 import { connectToDevice } from "../lib/connect_to_device.js";
-import { tokens } from "../lib/tokens.js";
 import { Devices } from "../lib/discovery.js";
 import { Placeholder } from "../lib/placeholder.js";
+import { tokens } from "../lib/tokens.js";
 
 import { deviceFinder, withSavedToken } from "./device-finder.js";
 

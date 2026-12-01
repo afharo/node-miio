@@ -6,8 +6,8 @@
 // Run `npm run snapshot` first, to get a fresh snapshot.
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { gunzipSync } from "node:zlib";
 import { parseArgs } from "node:util";
+import { gunzipSync } from "node:zlib";
 
 const TRANSLATIONS_URL = "https://miot-spec.org/instance/v2/multiLanguage";
 

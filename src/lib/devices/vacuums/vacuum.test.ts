@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, test, expect, beforeEach, afterEach, vi } from "vitest";
 
-import getStatus from "../../__fixtures__/roborock.vacuum.s5/get_status.json" with { type: "json" };
 import getConsumable from "../../__fixtures__/roborock.vacuum.s5/get_consumable.json" with { type: "json" };
+import getStatus from "../../__fixtures__/roborock.vacuum.s5/get_status.json" with { type: "json" };
 import {
   createFakeHandle,
   type FakeResponse,

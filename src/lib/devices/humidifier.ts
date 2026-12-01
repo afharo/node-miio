@@ -1,11 +1,11 @@
 import { MiioApi } from "../device.js";
-import { compose } from "../things/compose.js";
 import { SwitchableMode } from "../things/capabilities/mode.js";
 import { AdjustableTargetHumidity } from "../things/capabilities/target-humidity.js";
+import { compose } from "../things/compose.js";
 
-import { Power } from "./capabilities/power.js";
 import { Buzzer } from "./capabilities/buzzer.js";
 import { LEDBrightness } from "./capabilities/changeable-led-brightness.js";
+import { Power } from "./capabilities/power.js";
 import { Temperature, Humidity } from "./capabilities/sensor.js";
 
 const LED_BRIGHTNESS: Record<string, number> = { bright: 0, dim: 1, off: 2 };

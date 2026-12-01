@@ -1,13 +1,13 @@
 import { MiioApi } from "../device.js";
-import { compose } from "../things/compose.js";
 import type { ActionDefinition } from "../things/action_metadata.js";
+import { compose } from "../things/compose.js";
 
-import { Power } from "./capabilities/power.js";
-import { Mode } from "./capabilities/mode.js";
-import { SwitchableLED } from "./capabilities/switchable-led.js";
-import { LEDBrightness } from "./capabilities/changeable-led-brightness.js";
 import { Buzzer } from "./capabilities/buzzer.js";
+import { LEDBrightness } from "./capabilities/changeable-led-brightness.js";
+import { Mode } from "./capabilities/mode.js";
+import { Power } from "./capabilities/power.js";
 import { Temperature, Humidity, AQI } from "./capabilities/sensor.js";
+import { SwitchableLED } from "./capabilities/switchable-led.js";
 
 /**
  * Abstraction over a Mi Air Purifier.
