@@ -30,7 +30,7 @@ async function fetchJson(url, attempt = 1) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
-    if (attempt >= 4) throw new Error(`${url}: ${err.message}`);
+    if (attempt >= 4) throw new Error(`${url}: ${err.message}`, { cause: err });
     await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
     return fetchJson(url, attempt + 1);
   }
