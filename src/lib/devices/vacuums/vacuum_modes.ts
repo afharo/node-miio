@@ -176,6 +176,7 @@ const MODELS: Record<string, ModelModes[]> = {
   "roborock.vacuum.a51": [GEN4_CUSTOM_MOP_WITH_WATER],
   "roborock.vacuum.a62": [GEN4_CUSTOM_MOP_WITH_WATER], // S7 Pro Ultra
   "roborock.vacuum.a65": [GEN4_CUSTOM_MOP_WITH_WATER],
+  "roborock.vacuum.a70": [GEN4_CUSTOM_MOP_WITH_WATER], // S8 Pro Ultra
   "roborock.vacuum.a72": [{ fan: "gen4+custom" }], // Q5 Pro
   "roborock.vacuum.a73": [GEN4_CUSTOM_MOP_WITH_WATER],
   "roborock.vacuum.a75": [GEN4_CUSTOM_MOP_WITH_WATER],

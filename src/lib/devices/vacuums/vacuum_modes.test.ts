@@ -64,6 +64,7 @@ describe("resolveVacuumModes", () => {
     "roborock.vacuum.a51",
     "roborock.vacuum.a62",
     "roborock.vacuum.a65",
+    "roborock.vacuum.a70",
     "roborock.vacuum.a73",
     "roborock.vacuum.a75",
   ])("%s (S7 and newer): 105 is mop only, with water levels", (model) => {
