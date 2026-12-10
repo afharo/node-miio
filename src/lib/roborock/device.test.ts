@@ -87,6 +87,21 @@ describe("roomNames", () => {
     expect(roomNames(["unexpected"], [])).toStrictEqual([]);
     expect(roomNames(undefined, [])).toStrictEqual([]);
   });
+
+  test("with the Xiaomi Home rooms (string IDs from the Xiaomi Cloud)", () => {
+    expect(
+      roomNames(
+        [
+          [16, "990001105814"],
+          [17, "990001105811"],
+        ],
+        [{ id: "990001105814", name: "Kitchen", homeId: "749" }],
+      ),
+    ).toStrictEqual([
+      { segmentId: 16, roomId: "990001105814", name: "Kitchen" },
+      { segmentId: 17, roomId: "990001105811", name: undefined },
+    ]);
+  });
 });
 
 describe("miIO.info", () => {

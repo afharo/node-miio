@@ -11,6 +11,7 @@ import {
 import { connectToDevice } from "../../../lib/connect_to_device.js";
 import { Vacuum } from "../../../lib/devices/vacuums/vacuum.js";
 import { parseRoborockMap } from "../../../lib/maps/roborock_map.js";
+import { roomNames as namedRooms } from "../../../lib/roborock/rooms.js";
 import { log } from "../../log.js";
 
 export const command = "map <device>";
@@ -92,10 +93,13 @@ export const handler = async (argv: {
       await fs.writeFile(argv.out, file);
     }
     const map = parseRoborockMap(file);
+    // `get_room_mapping` gives the room IDs of the Xiaomi Home app (or names, on some firmware): the app names them
     const roomNames = new Map<number, string>();
     try {
-      for (const [id, roomName] of await vacuum.getRoomMap()) {
-        roomNames.set(Number(id), String(roomName));
+      const mapping = await vacuum.getRoomMap();
+      const accountRooms = await cloud.getRooms(device.server).catch(() => []);
+      for (const room of namedRooms(mapping, accountRooms)) {
+        roomNames.set(room.segmentId, room.name ?? room.roomId);
       }
     } catch {
       // Older firmware: no room names

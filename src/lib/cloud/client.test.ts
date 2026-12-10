@@ -247,6 +247,41 @@ describe("XiaomiCloud", () => {
     );
   });
 
+  test("rooms: of the own and shared homes, by ID", async () => {
+    const { fetch } = fakeFetch({
+      "POST de.api.io.mi.com/app/v2/homeroom/gethome": api(() =>
+        ok({
+          homelist: [
+            {
+              id: 749,
+              roomlist: [
+                { id: 990001105814, name: "Kitchen" },
+                { id: "990001105811", name: "Living room" },
+                { id: "1", name: "" },
+              ],
+            },
+            { id: 750 },
+          ],
+          share_home_list: [
+            {
+              id: 800,
+              roomlist: [
+                { id: "990001105811", name: "Duplicate" },
+                { id: "5", name: "Office" },
+              ],
+            },
+          ],
+        }),
+      ),
+    });
+    const cloud = new XiaomiCloud(session, { fetch });
+    await expect(cloud.getRooms("de")).resolves.toStrictEqual([
+      { id: "990001105814", name: "Kitchen", homeId: "749" },
+      { id: "990001105811", name: "Living room", homeId: "749" },
+      { id: "5", name: "Office", homeId: "800" },
+    ]);
+  });
+
   test("map files", async () => {
     const { fetch } = fakeFetch({
       "POST de.api.io.mi.com/app/home/getmapfileurl": api((data) =>

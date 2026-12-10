@@ -4,6 +4,7 @@ export {
   type CloudServer,
   matchDevice,
   type CloudDevice,
+  type CloudRoom,
   type CloudDeviceMatch,
   type XiaomiScene,
   type XiaomiCloudOptions,
