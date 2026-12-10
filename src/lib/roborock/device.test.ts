@@ -1,5 +1,6 @@
 import { describe, test, expect } from "vitest";
 
+import type { CloudRoom } from "../cloud/index.js";
 import { Vacuum } from "../devices/vacuums/vacuum.js";
 
 import { roborockDevice } from "./device.js";
@@ -86,6 +87,24 @@ describe("roomNames", () => {
     ]);
     expect(roomNames(["unexpected"], [])).toStrictEqual([]);
     expect(roomNames(undefined, [])).toStrictEqual([]);
+  });
+
+  test("with the Xiaomi Home rooms (string IDs from the Xiaomi Cloud)", () => {
+    const rooms: CloudRoom[] = [
+      { id: "990001105814", name: "Kitchen", homeId: "749" },
+    ];
+    expect(
+      roomNames(
+        [
+          [16, "990001105814"],
+          [17, "990001105811"],
+        ],
+        rooms,
+      ),
+    ).toStrictEqual([
+      { segmentId: 16, roomId: "990001105814", name: "Kitchen" },
+      { segmentId: 17, roomId: "990001105811", name: undefined },
+    ]);
   });
 });
 

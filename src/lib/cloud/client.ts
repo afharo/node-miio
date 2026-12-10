@@ -54,6 +54,14 @@ export interface XiaomiScene {
   dids: string[];
 }
 
+/** A room of a home in the Xiaomi Home app (see {@link XiaomiCloud.getRooms}) */
+export interface CloudRoom {
+  /** The room ID. Roborock robots linked to Xiaomi Home seem to report it in `get_room_mapping` */
+  id: string;
+  name: string;
+  homeId: string;
+}
+
 export interface CloudDevice {
   /** The device ID */
   did: string;
@@ -246,6 +254,40 @@ export class XiaomiCloud {
       });
     }
     return homes;
+  }
+
+  /**
+   * The rooms of the user's homes (and the shared homes the API lists with them).
+   *
+   * @param server The regional server
+   * @returns The rooms, with their IDs and names
+   */
+  async getRooms(server: CloudServer | string): Promise<CloudRoom[]> {
+    type ApiHome = {
+      id: string | number;
+      roomlist?: Array<{ id: string | number; name?: string }>;
+    };
+    const result = await this.call<{
+      homelist?: ApiHome[];
+      share_home_list?: ApiHome[];
+    }>(
+      server,
+      "/v2/homeroom/gethome",
+      '{"fg": true, "fetch_share": true, "fetch_share_dev": true, "limit": 300, "app_ver": 7}',
+    );
+    const rooms = new Map<string, CloudRoom>();
+    for (const home of [
+      ...(result?.homelist ?? []),
+      ...(result?.share_home_list ?? []),
+    ]) {
+      for (const room of home.roomlist ?? []) {
+        const id = String(room.id);
+        if (!rooms.has(id) && room.name) {
+          rooms.set(id, { id, name: room.name, homeId: String(home.id) });
+        }
+      }
+    }
+    return [...rooms.values()];
   }
 
   /**
