@@ -217,6 +217,18 @@ describe("Vacuum (roborock miIO)", () => {
       expect(vacuum.property("cleaningMode")).toBe(mode);
     });
 
+    test("emits stateChanged for in_cleaning (as cleaningMode)", async () => {
+      const { vacuum } = createVacuum();
+      const events: unknown[] = [];
+      vacuum.on("stateChanged", (change) => events.push(change));
+      vacuum.setRawProperty("in_cleaning", 3);
+      await vi.advanceTimersByTimeAsync(100);
+      expect(events).toContainEqual({
+        key: "cleaningMode",
+        value: "room-cleaning",
+      });
+    });
+
     test("updates the cleaning and charging state on state changes", async () => {
       const { vacuum } = createVacuum();
       vacuum.setRawProperty("state", 5);

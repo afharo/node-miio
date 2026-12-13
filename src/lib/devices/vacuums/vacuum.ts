@@ -46,6 +46,9 @@ const STATE_PROPERTIES = [
   "waterBoxMode",
   "mopRoute",
   "currentSegment",
+  // The task (in_cleaning): it stays set while the robot washes its mop or recharges mid-session, so the plugins can tell
+  // when a cleaning ends
+  "cleaningMode",
 ];
 
 /**
