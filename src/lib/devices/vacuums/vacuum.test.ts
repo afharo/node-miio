@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 
 import { describe, test, expect, beforeEach, afterEach, vi } from "vitest";
 
+import a70WaterEmpty from "../../__fixtures__/roborock.vacuum.a70/get_status_water_empty.json" with { type: "json" };
+import a296Status from "../../__fixtures__/roborock.vacuum.a296/get_status.json" with { type: "json" };
+import a296WaterEmpty from "../../__fixtures__/roborock.vacuum.a296/get_status_water_empty.json" with { type: "json" };
 import getConsumable from "../../__fixtures__/roborock.vacuum.s5/get_consumable.json" with { type: "json" };
 import getStatus from "../../__fixtures__/roborock.vacuum.s5/get_status.json" with { type: "json" };
 import {
@@ -12,7 +15,7 @@ import {
   sentCalls,
 } from "../../test_utils.test.mock.js";
 
-import { MOP_ROUTES, Vacuum } from "./vacuum.js";
+import { isWaterShortage, MOP_ROUTES, Vacuum } from "./vacuum.js";
 
 const moduleDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -145,6 +148,71 @@ describe("Vacuum (roborock miIO)", () => {
       await vacuum.poll();
       expect(vacuum.property("waterShortage")).toBeUndefined();
       expect(vacuum.property("mopDrying")).toBeUndefined();
+    });
+
+    describe("waterShortage on wash docks (they don't set water_shortage_status)", () => {
+      test.each([
+        ["Saros 20 (a296): dock error 38 and dss", a296WaterEmpty, true],
+        ["S8 Pro Ultra (a70): dss only", a70WaterEmpty, true],
+        [
+          "Saros 20 (a296): refilled, after the dock used water",
+          a296Status,
+          false,
+        ],
+      ])("%s", async (_name, status, expected) => {
+        const { vacuum } = createVacuum({ get_status: status });
+        await vacuum.poll();
+        expect(vacuum.property("waterShortage")).toBe(expected);
+        await expect(vacuum.state()).resolves.toMatchObject({
+          waterShortage: expected,
+        });
+      });
+
+      test("follows the dock when it reports the tank again", async () => {
+        let status: unknown = a296WaterEmpty;
+        const { vacuum } = createVacuum({ get_status: () => status });
+        const events: unknown[] = [];
+        vacuum.on("stateChanged", (change) => events.push(change));
+        await vacuum.poll();
+        expect(vacuum.property("waterShortage")).toBe(true);
+        // The events are emitted asynchronously
+        await vi.advanceTimersByTimeAsync(100);
+        expect(events).toContainEqual({ key: "waterShortage", value: true });
+
+        status = a296Status;
+        await vacuum.poll();
+        expect(vacuum.property("waterShortage")).toBe(false);
+        await vi.advanceTimersByTimeAsync(100);
+        expect(events).toContainEqual({ key: "waterShortage", value: false });
+      });
+
+      test.each([
+        ["water_shortage_status", { water_shortage_status: 1 }, true],
+        ["water_shortage_status", { water_shortage_status: 0 }, false],
+        [
+          "dock error 38, even with water_shortage_status 0",
+          { water_shortage_status: 0, dock_error_status: 38 },
+          true,
+        ],
+        [
+          "another dock error",
+          { dock_type: 44, dock_error_status: 39, dss: 2216 },
+          false,
+        ],
+        ["dss: clean water tank empty", { dock_type: 7, dss: 2725 }, true],
+        ["dss: clean water tank OK", { dock_type: 44, dss: 2216 }, false],
+        [
+          "dss of an auto-empty dock without water tank",
+          { dock_type: 1, dss: 4 },
+          undefined,
+        ],
+        ["dss without a dock", { dock_type: 0, dss: 4 }, undefined],
+        ["dss without dock_type", { dss: 4 }, undefined],
+        ["dss 0", { dock_type: 44, dss: 0 }, undefined],
+        ["none of them", { dock_error_status: 0 }, undefined],
+      ])("isWaterShortage: %s", (_name, status, expected) => {
+        expect(isWaterShortage(status)).toBe(expected);
+      });
     });
 
     test("accepts get_status responses that are not wrapped in an array", async () => {

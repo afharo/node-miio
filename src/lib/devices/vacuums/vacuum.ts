@@ -65,6 +65,48 @@ const MAP_NOT_READY = /^[a-z_]+$/;
 
 const isOne = (value: unknown) => (value == null ? undefined : value === 1);
 
+/** `dock_error_status` of a wash dock whose clean water tank is empty */
+const DOCK_ERROR_WATER_EMPTY = 38;
+
+/** `dock_type` values without a clean water tank: no dock (0), and the auto-empty docks without mop washing (1, 5) */
+const DOCK_TYPES_WITHOUT_WATER_TANK = new Set([0, 1, 5]);
+
+/**
+ * Whether the clean water tank is empty. Few robots set `water_shortage_status`: the wash docks of the newer ones (S8
+ * Pro Ultra, Saros 20…) report it as a dock error (`dock_error_status` 38) and in the dock status bitfield (`dss`, its
+ * bits 2-3: 1 when empty, 2 when OK). Both stay set after the tank is refilled, until the dock uses water again (e.g.
+ * when the robot comes back to wash its mop). The dock types and `dss` layout follow python-roborock (Apache-2.0).
+ *
+ * @param status The `get_status` response
+ * @returns Whether the clean water tank is empty, or `undefined` if the robot doesn't report it (no `water_shortage_status`
+ *   and no wash dock)
+ */
+export function isWaterShortage(
+  status: Record<string, unknown>,
+): boolean | undefined {
+  const {
+    water_shortage_status: shortage,
+    dock_error_status: dockError,
+    dock_type: dockType,
+    dss,
+  } = status;
+  // Only the wash docks have a clean water tank in `dss`
+  const tankInDss =
+    typeof dss === "number" &&
+    dss > 0 &&
+    typeof dockType === "number" &&
+    dockType > 0 &&
+    !DOCK_TYPES_WITHOUT_WATER_TANK.has(dockType);
+  if (
+    shortage === 1 ||
+    dockError === DOCK_ERROR_WATER_EMPTY ||
+    (tankInDss && ((dss >> 2) & 3) === 1)
+  ) {
+    return true;
+  }
+  return shortage == null && !tankInDss ? undefined : false;
+}
+
 /**
  * Implementation of the interface used by the Mi Robot Vacuum. This device
  * doesn't use properties via get_prop but instead has a get_status.
@@ -1033,6 +1075,10 @@ export class Vacuum extends compose(VacuumThing, SpotCleaning) {
       }
       this._pushProperty(mapped, prop, value);
     });
+    if ("waterShortage" in mapped) {
+      // It depends on more fields than `water_shortage_status`
+      mapped["waterShortage"] = isWaterShortage(status);
+    }
     return mapped;
   }
 }

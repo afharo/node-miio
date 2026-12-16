@@ -163,7 +163,8 @@ await device.stopMopDrying();
 // Water tank and dock status (only on the models that report them, `undefined` otherwise).
 // They're also part of `device.state()` and the `stateChanged` events.
 device.property("waterBoxAttached"); // true when the water tank is mounted
-device.property("waterShortage"); // true when the (dock's) clean water tank is empty
+device.property("waterShortage"); // true when the (dock's) clean water tank is empty. On wash docks it stays true
+// after a refill until the dock uses water again (e.g. when the robot comes back to wash its mop)
 device.property("mopDrying"); // true while the dock dries the mop
 
 // Consumables and volume
