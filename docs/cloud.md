@@ -3,7 +3,8 @@
 node-miio controls devices **locally**. The Xiaomi Cloud is only used when you ask for it, to:
 
 - **get the tokens** of the devices in your Xiaomi account (no more token-extraction scripts);
-- download the **map** of a Roborock vacuum, to know which room it's cleaning (see `MapWatcher`).
+- download the **map** of a Roborock vacuum, to know which room it's cleaning (see `MapWatcher`);
+- reach devices that don't answer over UDP (see [Fallback when UDP is blocked](#fallback-when-udp-is-blocked)).
 
 ## Command line
 
@@ -22,6 +23,10 @@ npx node-miio cloud devices --save   # store the tokens for the other node-miio 
 # Download a Roborock vacuum's map: rooms, robot position and the room it's in
 npx node-miio cloud map <device ID or IP>
 npx node-miio cloud map 192.168.1.20 --out map.bin.gz   # also save the raw map (to attach it to a bug report)
+
+# Call a method through the Xiaomi Cloud, without the local network (e.g. to check the UDP fallback)
+npx node-miio cloud call <device ID or IP> get_status
+npx node-miio cloud call <device ID or IP> get_properties '{"did":"status","siid":2,"piid":1}'
 
 # Delete the saved session
 npx node-miio cloud logout
@@ -84,6 +89,32 @@ const devices = new CloudDeviceCache(cloud);
 const robot = await devices.find({ ip: "192.168.1.20" }); // { token, server, … }
 const watcher = new MapWatcher(vacuum, cloud, { server: robot!.server });
 ```
+
+### Fallback when UDP is blocked
+
+miIO only talks over UDP (port 54321). Some routers drop UDP between networks (e.g. guest networks or VLANs on a
+FRITZ!Box) while TCP still works, so the device can't be reached locally. With the `cloud` option, `device()` sends the
+calls through the Xiaomi Cloud when the device doesn't answer over UDP: the device keeps its own connection to the
+cloud, which forwards them (`/home/rpc/<did>` for miIO methods, `/miotspec/…` for MIoT properties and actions).
+
+```ts
+import { cloudFallbackApiOf, device } from "node-miio";
+
+const robot = await devices.find({ ip: "192.168.1.20" });
+const vacuum = await device({
+  address: robot!.localip!,
+  token: robot!.token,
+  cloud: { cloud, server: robot!.server, did: robot!.did, model: robot!.model },
+});
+cloudFallbackApiOf(vacuum)?.transport; // "local" or "cloud"
+```
+
+- Local calls are still preferred. After a local timeout (2 attempts of 2 s), calls go through the cloud, and the local
+  connection is checked again in the background every 5 minutes.
+- When the device doesn't answer locally at all, it connects through the cloud (`model` avoids asking the device for it).
+- Calls through the cloud are slower, need the internet, and Xiaomi may rate-limit them: poll less often.
+- Errors from the cloud are `MiioError`s with the cloud's `code` (e.g. `-2` when the device is offline), or
+  `cloud-session-expired`.
 
 Errors:
 

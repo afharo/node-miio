@@ -3,6 +3,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, test, expect, afterEach, beforeAll, vi } from "vitest";
 
+import { cloudFallbackApiOf } from "./cloud/device_api.js";
+import { CloudApiError } from "./cloud/errors.js";
 import { connectToDevice } from "./connect_to_device.js";
 import { Device } from "./device.js";
 import { DreameVacuum } from "./devices/vacuums/dreamevacuum.js";
@@ -175,5 +177,97 @@ describe("connectToDevice errors and generic devices", () => {
       connectToDevice({ address: "192.168.1.10", withPlaceholder: true }),
     ).rejects.toBe(other);
     expect(release).toHaveBeenCalledOnce();
+  });
+});
+
+describe("connectToDevice with the cloud fallback", () => {
+  const cloudOptions = (respond: (path: string, data: unknown) => unknown) => ({
+    cloud: {
+      call: vi.fn(async (_server: string, path: string, data: unknown) =>
+        respond(path, data),
+      ),
+    },
+    server: "de",
+    did: "123456",
+  });
+
+  test("uses the local connection when the device answers", async () => {
+    const call = mockDevice("roborock.vacuum.s5");
+    const cloud = cloudOptions(() => {
+      throw new Error("unexpected cloud call");
+    });
+    const device = await connectToDevice({ address: "192.168.1.10", cloud });
+    await device.destroy();
+    expect(device).toBeInstanceOf(Vacuum);
+    expect(cloudFallbackApiOf(device)?.transport).toBe("local");
+    expect(call).toHaveBeenCalled();
+    expect(cloud.cloud.call).not.toHaveBeenCalled();
+  });
+
+  test("goes through the cloud when the device doesn't answer over UDP", async () => {
+    vi.spyOn(network, "findDeviceViaAddress").mockRejectedValue(
+      new MiioError(
+        "Could not connect to device, handshake timeout",
+        "timeout",
+      ),
+    );
+    const cloud = cloudOptions((path, data) => {
+      expect(path).toBe("/home/rpc/123456");
+      const { method } = data as { method: string };
+      return method === "get_status" || method === "get_consumable" ? [{}] : [];
+    });
+    const device = await connectToDevice({
+      address: "192.168.1.10",
+      cloud: { ...cloud, model: "roborock.vacuum.s5" },
+    });
+    await device.destroy();
+    expect(device).toBeInstanceOf(Vacuum);
+    const api = cloudFallbackApiOf(device);
+    expect(api?.transport).toBe("cloud");
+    expect(api?.connected).toBe(false); // closed by destroy()
+    expect(cloud.cloud.call).toHaveBeenCalled();
+  });
+
+  test("asks the model to the device through the cloud when unknown", async () => {
+    vi.spyOn(network, "findDeviceViaAddress").mockRejectedValue(
+      new MiioError("Could not connect to device", "connection-failure"),
+    );
+    const cloud = cloudOptions((_path, data) => {
+      const { method } = data as { method: string };
+      if (method === "miIO.info") return { model: "roborock.vacuum.s5" };
+      return method === "get_status" || method === "get_consumable" ? [{}] : [];
+    });
+    const device = await connectToDevice({ address: "192.168.1.10", cloud });
+    await device.destroy();
+    expect(device).toBeInstanceOf(Vacuum);
+  });
+
+  test("fails when neither the device nor the cloud answer", async () => {
+    vi.spyOn(network, "findDeviceViaAddress").mockRejectedValue(
+      new MiioError(
+        "Could not connect to device, handshake timeout",
+        "timeout",
+      ),
+    );
+    const cloud = cloudOptions(() => {
+      throw new CloudApiError("/home/rpc/123456 failed: offline", -2);
+    });
+    await expect(
+      connectToDevice({ address: "192.168.1.10", cloud }),
+    ).rejects.toMatchObject({ code: "-2" });
+  });
+
+  test("other local errors are not retried through the cloud", async () => {
+    vi.spyOn(network, "findDeviceViaAddress").mockRejectedValue(
+      new MiioError(
+        "Could not connect, token needs to be specified",
+        "missing-token",
+      ),
+    );
+    const cloud = cloudOptions(() => ({ model: "roborock.vacuum.s5" }));
+    await expect(
+      connectToDevice({ address: "192.168.1.10", cloud }),
+    ).rejects.toMatchObject({ code: "missing-token" });
+    expect(cloud.cloud.call).not.toHaveBeenCalled();
   });
 });
