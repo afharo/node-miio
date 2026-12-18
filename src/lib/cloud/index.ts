@@ -9,6 +9,12 @@ export {
   type XiaomiScene,
   type XiaomiCloudOptions,
 } from "./client.js";
+export {
+  CloudFallbackDeviceApi,
+  XiaomiCloudRpc,
+  cloudFallbackApiOf,
+  type CloudFallbackOptions,
+} from "./device_api.js";
 export { CloudDeviceCache } from "./device_cache.js";
 export {
   loginWithPassword,

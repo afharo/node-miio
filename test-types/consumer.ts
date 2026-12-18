@@ -187,3 +187,20 @@ export async function supportBadge(model: string): Promise<string> {
   };
   return labels[level];
 }
+
+// Robots behind routers that drop UDP: the Xiaomi Cloud forwards the calls
+export async function cloudFallback(cloud: miio.XiaomiCloud) {
+  const robot = await new miio.CloudDeviceCache(cloud).find({
+    ip: "192.168.1.20",
+  });
+  if (!robot) return;
+  const device = await miio.device({
+    address: "192.168.1.20",
+    token: robot.token,
+    cloud: { cloud, server: robot.server, did: robot.did, model: robot.model },
+  });
+  const transport: "local" | "cloud" | undefined =
+    miio.cloudFallbackApiOf(device)?.transport;
+  console.log(transport);
+  await device.destroy();
+}

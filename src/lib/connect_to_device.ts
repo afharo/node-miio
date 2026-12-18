@@ -1,5 +1,9 @@
+import {
+  CloudFallbackDeviceApi,
+  type CloudFallbackOptions,
+} from "./cloud/device_api.js";
 import { Device, IDevice } from "./device.js";
-import type { DeviceInfo } from "./device_info.js";
+import type { DeviceApi, DeviceInfo } from "./device_info.js";
 import { DreameVacuum } from "./devices/vacuums/dreamevacuum.js";
 import {
   isPlaceholderSpec,
@@ -21,6 +25,11 @@ import { Placeholder } from "./placeholder.js";
 
 export interface ConnectToDeviceOptions extends FindDeviceViaAddressOptions {
   withPlaceholder?: boolean;
+  /**
+   * The device in the Xiaomi account: calls go through the Xiaomi Cloud when the device can't be reached over UDP
+   * (e.g. routers that drop UDP between networks). Local calls are still preferred.
+   */
+  cloud?: CloudFallbackOptions;
 }
 
 type DeviceHandleForConnect = ConstructorParameters<typeof Device>[0];
@@ -63,6 +72,47 @@ async function tryMiotVacuum(
 }
 
 /**
+ * Connects over UDP, or through the Xiaomi Cloud (with `options.cloud`) when the device doesn't answer.
+ *
+ * @param options The connection options
+ * @returns The connection
+ */
+async function connectApi(options: ConnectToDeviceOptions): Promise<DeviceApi> {
+  const { cloud } = options;
+  if (!cloud) return network.findDeviceViaAddress(options);
+
+  const connectLocal = () =>
+    network.findDeviceViaAddress({ ...options, model: cloud.model });
+  const common = {
+    ...cloud,
+    address: options.address,
+    port: options.port,
+    logger: options.logger,
+    connectLocal,
+  };
+  try {
+    return new CloudFallbackDeviceApi({
+      ...common,
+      local: await connectLocal(),
+    });
+  } catch (err) {
+    if (
+      !isMiioError(err) ||
+      (err.code !== "timeout" && err.code !== "connection-failure")
+    ) {
+      throw err;
+    }
+  }
+
+  const api = new CloudFallbackDeviceApi(common);
+  if (!api.model) {
+    const info = await api.call("miIO.info");
+    api.model = info.model;
+  }
+  return api;
+}
+
+/**
  *
  * @param options
  */
@@ -72,9 +122,18 @@ export async function connectToDevice(options: ConnectToDeviceOptions) {
 
   try {
     // Connecting to a device via IP, ask the network if it knows about it
-    const deviceInfo = await network.findDeviceViaAddress(options);
+    const deviceInfo = await connectApi(options);
+    const ref = network.ref();
     const deviceHandle = {
-      ref: network.ref(),
+      ref:
+        deviceInfo instanceof CloudFallbackDeviceApi
+          ? {
+              release: () => {
+                deviceInfo.close();
+                ref.release();
+              },
+            }
+          : ref,
       api: deviceInfo,
     };
 
