@@ -241,6 +241,10 @@ export class Vacuum extends compose(VacuumThing, SpotCleaning) {
           case 24:
             message = "No-go zone or invisible wall detected";
             break;
+          // Seen on a Saros 20 (the app says that the mop holder has fallen off)
+          case 54:
+            message = "Mop holder missing";
+            break;
           case 254:
             message = "Bin full";
             break;

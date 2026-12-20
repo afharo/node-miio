@@ -265,6 +265,7 @@ describe("Vacuum (roborock miIO)", () => {
     test.each([
       [1, { code: 1, message: "Laser sensor fault" }],
       [24, { code: 24, message: "No-go zone or invisible wall detected" }],
+      [54, { code: 54, message: "Mop holder missing" }],
       [254, { code: 254, message: "Bin full" }],
       [9999, { code: 9999, message: "Unknown error 9999" }],
     ])("maps error_code %p", (code, error) => {
