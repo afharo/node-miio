@@ -13,10 +13,10 @@ concurrency:
 
 jobs:
   # Release PRs (label `release`) only bump the version of code that already passed CI, so they
-  # skip the macOS job: macOS runners can be unavailable for hours. The labels come from the API
-  # because `gh pr create --label` adds them right after the PR opens, after the event that
-  # started this run.
-  macos-needed:
+  # only run the Linux jobs: macOS runners can be unavailable for hours, and Windows is the
+  # slowest. The labels come from the API because `gh pr create --label` adds them right after
+  # the PR opens, after the event that started this run.
+  other-platforms:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
@@ -24,7 +24,7 @@ jobs:
     outputs:
       run: ${{ steps.labels.outputs.run }}
     steps:
-      - name: Skip macOS on release PRs
+      - name: Skip macOS and Windows on release PRs
         id: labels
         env:
           GH_TOKEN: ${{ github.token }}
@@ -47,13 +47,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Node versions are tested on Linux; the other platforms on a single version
-        # (macOS runners are scarce, Windows is the slowest). macOS is its own job: build-macos
+        # Node versions are tested on Linux; the other platforms on a single version, in their
+        # own jobs (build-windows, build-macos)
         node-version: [22.x, 24.x, 26.x]
         os: [ubuntu-latest]
-        include:
-          - node-version: 26.x
-            os: windows-latest
 
     steps: &build-steps
       - name: Checkout repository
@@ -94,12 +91,22 @@ jobs:
           node -e "const miio = require('./dist/lib'); if (typeof miio.device !== 'function') process.exit(1)"
           node dist/cli/index.js --help
 
-  # The same steps on macOS, in a job of its own so that release PRs can skip it. The name keeps
-  # the check the ruleset requires. If macos-needed fails, this job still runs.
+  # The same steps on Windows and macOS, in jobs of their own so that release PRs can skip them.
+  # Their names keep the checks the ruleset requires. If other-platforms fails, they still run.
+  build-windows:
+    name: build (26.x, windows-latest)
+    needs: other-platforms
+    if: ${{ !cancelled() && needs.other-platforms.outputs.run != 'false' }}
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      NODE_VERSION: 26.x
+    steps: *build-steps
+
   build-macos:
     name: build (26.x, macos-latest)
-    needs: macos-needed
-    if: ${{ !cancelled() && needs.macos-needed.outputs.run != 'false' }}
+    needs: other-platforms
+    if: ${{ !cancelled() && needs.other-platforms.outputs.run != 'false' }}
     runs-on: macos-latest
     timeout-minutes: 10
     env:
