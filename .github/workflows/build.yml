@@ -12,32 +12,57 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Release PRs (label `release`) only bump the version of code that already passed CI, so they
+  # skip the macOS job: macOS runners can be unavailable for hours. The labels come from the API
+  # because `gh pr create --label` adds them right after the PR opens, after the event that
+  # started this run.
+  macos-needed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: read
+    outputs:
+      run: ${{ steps.labels.outputs.run }}
+    steps:
+      - name: Skip macOS on release PRs
+        id: labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          run=true
+          if [ -n "$PR" ] && gh api "repos/$REPO/pulls/$PR" --jq '.labels[].name' | grep -qx release; then
+            run=false
+          fi
+          echo "run=$run" | tee -a "$GITHUB_OUTPUT"
+
   build:
     runs-on: ${{ matrix.os }}
     # Normal runs take ~2 min: fail fast on hung runners (retried by retry-flaky-ci.yml)
     timeout-minutes: 10
+    env:
+      NODE_VERSION: ${{ matrix.node-version }}
 
     strategy:
       fail-fast: false
       matrix:
         # Node versions are tested on Linux; the other platforms on a single version
-        # (macOS runners are scarce, Windows is the slowest)
+        # (macOS runners are scarce, Windows is the slowest). macOS is its own job: build-macos
         node-version: [22.x, 24.x, 26.x]
         os: [ubuntu-latest]
         include:
           - node-version: 26.x
             os: windows-latest
-          - node-version: 26.x
-            os: macos-latest
 
-    steps:
+    steps: &build-steps
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Use Node.js ${{ matrix.node-version }}
+      - name: Use Node.js ${{ env.NODE_VERSION }}
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: ${{ env.NODE_VERSION }}
 
       - name: Clean cache
         run: npm cache clean --force
@@ -68,3 +93,15 @@ jobs:
         run: |
           node -e "const miio = require('./dist/lib'); if (typeof miio.device !== 'function') process.exit(1)"
           node dist/cli/index.js --help
+
+  # The same steps on macOS, in a job of its own so that release PRs can skip it. The name keeps
+  # the check the ruleset requires. If macos-needed fails, this job still runs.
+  build-macos:
+    name: build (26.x, macos-latest)
+    needs: macos-needed
+    if: ${{ !cancelled() && needs.macos-needed.outputs.run != 'false' }}
+    runs-on: macos-latest
+    timeout-minutes: 10
+    env:
+      NODE_VERSION: 26.x
+    steps: *build-steps
