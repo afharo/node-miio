@@ -16,6 +16,13 @@
       "matchCurrentVersion": "<1.0.0",
       "matchUpdateTypes": ["minor"],
       "automerge": false
+    },
+    {
+      "description": "Except development tools: their updates can only bring formatting or safe lint fixes, which autofix.ci commits and CI tests, so auto-merge their 0.x minor updates too",
+      "matchDepTypes": ["devDependencies"],
+      "matchCurrentVersion": "<1.0.0",
+      "matchUpdateTypes": ["minor"],
+      "automerge": true
     }
   ]
 }
